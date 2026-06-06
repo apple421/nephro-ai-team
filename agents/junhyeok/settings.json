@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tmux send-keys*)",
+      "Bash(tmux ls*)",
+      "Bash(git status)",
+      "Bash(git log*)",
+      "Bash(git diff*)",
+      "Read",
+      "mcp__gdrive__*",
+      "mcp__gmail__*",
+      "mcp__git__*"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(sudo rm*)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "remoteControlAtStartup": true,
+  "agentPushNotifEnabled": true,
+  "mcpServers": {
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git",
+        "--repository",
+        "WORKSPACE_PATH"
+      ]
+    },
+    "gdrive": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-gdrive"],
+      "env": {
+        "GDRIVE_CREDENTIALS_PATH": "CONFIG_DIR/gcp-credentials.json",
+        "GDRIVE_TOKEN_PATH": "CONFIG_DIR/gdrive-token.json"
+      }
+    },
+    "gmail": {
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"],
+      "env": {
+        "GMAIL_CREDENTIALS_PATH": "CONFIG_DIR/gcp-credentials.json",
+        "GMAIL_TOKEN_PATH": "CONFIG_DIR/gmail-token.json"
+      }
+    }
+  }
+}
